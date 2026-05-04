@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart List</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+.container {
+  background: white;
+  width: 600px;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+h1, h3 { text-align: center; color: #0f172a; }
+input {
+  width: 95%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+}
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: white;
+  cursor: pointer;
+}
+button:hover { opacity: 0.9; }
+ul { padding: 0; }
+li {
+  list-style: none;
+  background: #f1f5f9;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+.done {
+  text-decoration: line-through;
+  color: gray;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Smart List</h1>
+
+<div id="login">
+<h3>Login</h3>
+<input type="text" id="usuario" placeholder="Usuário">
+<input type="password" id="senha" placeholder="Senha">
+<button onclick="entrar()">Entrar</button>
+</div>
+
+<div id="sistema" style="display:none;">
+<input type="text" id="tarefa" placeholder="Digite uma tarefa">
+<button onclick="adicionarTarefa()">Adicionar</button>
+<ul id="lista"></ul>
+</div>
+</div>
+
+<script>
+let tarefas = [];
+
+function entrar(){
+  if(document.getElementById('usuario').value=='admin' && document.getElementById('senha').value=='1234'){
+    document.getElementById('login').style.display='none';
+    document.getElementById('sistema').style.display='block';
+  } else {
+    alert('Login inválido');
+  }
+}
+
+function adicionarTarefa(){
+  let texto = document.getElementById('tarefa').value;
+  if(texto!=''){
+    tarefas.push({texto:texto,done:false});
+    document.getElementById('tarefa').value='';
+    mostrar();
+  }
+}
+
+function concluir(i){
+  tarefas[i].done = !tarefas[i].done;
+  mostrar();
+}
+
+function excluir(i){
+  tarefas.splice(i,1);
+  mostrar();
+}
+
+function mostrar(){
+  let lista = document.getElementById('lista');
+  lista.innerHTML='';
+
+  for(let i=0;i<tarefas.length;i++){
+    lista.innerHTML += `<li class='${tarefas[i].done ? 'done' : ''}'>
+      ${tarefas[i].texto}
+      <div>
+        <button onclick='concluir(${i})'>Concluir</button>
+        <button onclick='excluir(${i})'>Excluir</button>
+      </div>
+    </li>`;
+  }
+}
+</script>
+</body>
+</html>
